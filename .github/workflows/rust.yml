@@ -28,10 +28,10 @@ jobs:
 
     steps:
       - name: git checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
 
       - name: cache crates
-        uses: actions/cache@v2
+        uses: actions/cache@v4.3.0
         with:
           path: |
             ~/.cargo/registry
@@ -44,25 +44,25 @@ jobs:
             ${{ runner.os }}-rust
 
       - name: rustup install
-        uses: actions-rs/toolchain@v1
+        uses: actions-rs/toolchain@v1.0.7
         with:
           toolchain: ${{ matrix.rust }}
           profile:   minimal
           override:  true
 
       - name: cargo build
-        uses: actions-rs/cargo@v1
+        uses: actions-rs/cargo@v1.0.3
         with:
           command: build
 
       - name: cargo doc
-        uses: actions-rs/cargo@v1
+        uses: actions-rs/cargo@v1.0.3
         with:
           command: doc
           args:   --workspace --no-deps
 
       - name: cargo test
-        uses: actions-rs/cargo@v1
+        uses: actions-rs/cargo@v1.0.3
         with:
           command: test
 
@@ -73,10 +73,10 @@ jobs:
 
     steps:
       - name: git checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v2.8.0
 
       - name: cache crates
-        uses: actions/cache@v2
+        uses: actions/cache@v4.3.0
         with:
           path: |
             ~/.cargo/registry
@@ -85,7 +85,7 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
       - name: rustup install
-        uses: actions-rs/toolchain@v1
+        uses: actions-rs/toolchain@v1.0.7
         with:
           toolchain:  nightly
           profile:    minimal
@@ -93,7 +93,7 @@ jobs:
           components: clippy
 
       - name: cargo clippy
-        uses: actions-rs/clippy-check@v1
+        uses: actions-rs/clippy-check@v1.0.7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           # TODO: all features
